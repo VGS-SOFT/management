@@ -31,10 +31,10 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for row in tracker_data %}
+                    {% for student, submissions in tracker_data.items %}
                     <tr>
-                        <td class="align-middle fw-bold">{{ row.student.name }}</td>
-                        {% for submission in row.submissions %}
+                        <td class="align-middle fw-bold">{{ student.name }}</td>
+                        {% for submission in submissions %}
                         <td class="text-center align-middle">
                             <a href="{% url 'update_submission' submission.id %}" class="text-decoration-none">
                                 {% if submission.status == 'COMPLETED' %}

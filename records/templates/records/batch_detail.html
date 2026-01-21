@@ -10,32 +10,33 @@
             </ol>
         </nav>
         <div class="d-flex justify-content-between align-items-center">
-            <h1 class="page-header">{{ batch.name }}</h1>
+            <h1 class="page-header"><i class="fas fa-users me-2"></i>{{ batch.name }}</h1>
             <div>
-                <a href="{% url 'assignment_tracker' batch.id %}" class="btn btn-primary">Assignment Tracker</a>
+                <a href="{% url 'assignment_tracker' batch.id %}" class="btn btn-primary"><i class="fas fa-tasks me-2"></i>Assignment Tracker</a>
             </div>
         </div>
-        <p class="text-muted">{{ batch.start_date }} to {{ batch.end_date }}</p>
+        <p class="text-muted"><i class="fas fa-calendar-alt me-2"></i>{{ batch.start_date }} to {{ batch.end_date }}</p>
     </div>
 </div>
 
 <div class="row">
     <div class="col-md-5 mb-4">
-        <div class="card">
-            <div class="card-header bg-white">
-                <h5 class="mb-0">Students</h5>
+        <div class="card h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-user-graduate me-2"></i>Students</h5>
+                <span class="badge bg-primary rounded-pill">{{ batch.students.count }}</span>
             </div>
             <div class="list-group list-group-flush">
                 {% for student in batch.students.all %}
-                <div class="list-group-item d-flex justify-content-between align-items-center">
-                    <div>
-                        <a href="{% url 'student_report' student.id %}" class="text-decoration-none text-dark fw-bold">
-                            {{ student.name }}
-                        </a>
-                        <br>
-                        <small class="text-muted">{{ student.email }}</small>
+                <a href="{% url 'student_report' student.id %}" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong class="d-block">{{ student.name }}</strong>
+                            <small class="text-muted">{{ student.email }}</small>
+                        </div>
+                        <i class="fas fa-chevron-right text-muted"></i>
                     </div>
-                </div>
+                </a>
                 {% empty %}
                 <div class="list-group-item">No students enrolled.</div>
                 {% endfor %}
@@ -44,9 +45,10 @@
     </div>
 
     <div class="col-md-7 mb-4">
-        <div class="card">
-            <div class="card-header bg-white">
-                <h5 class="mb-0">Lecture History</h5>
+        <div class="card h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-chalkboard-teacher me-2"></i>Lecture History</h5>
+                <a href="{% url 'add_lecture' %}" class="btn btn-sm btn-outline-primary"><i class="fas fa-plus me-1"></i> Log Lecture</a>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover mb-0">
