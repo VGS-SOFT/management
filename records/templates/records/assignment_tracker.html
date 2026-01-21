@@ -1,0 +1,65 @@
+{% extends 'records/base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'batch_detail' batch.id %}">{{ batch.name }}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Assignment Tracker</li>
+            </ol>
+        </nav>
+        <h1 class="page-header">Assignment Tracker: {{ batch.name }}</h1>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th style="min-width: 150px;">Student</th>
+                        {% for assignment in assignments %}
+                        <th class="text-center">
+                            {{ assignment.title }}
+                            <br>
+                            <small class="text-muted text-nowrap">Due: {{ assignment.due_date }}</small>
+                        </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in tracker_data %}
+                    <tr>
+                        <td class="align-middle fw-bold">{{ row.student.name }}</td>
+                        {% for submission in row.submissions %}
+                        <td class="text-center align-middle">
+                            <a href="{% url 'update_submission' submission.id %}" class="text-decoration-none">
+                                {% if submission.status == 'COMPLETED' %}
+                                <span class="badge bg-success">Completed</span>
+                                {% elif submission.status == 'PARTIAL' %}
+                                <span class="badge bg-warning text-dark">Partial</span>
+                                {% else %}
+                                <span class="badge bg-secondary">Pending</span>
+                                {% endif %}
+
+                                {% if submission.grade %}
+                                <div class="small mt-1 text-dark fw-bold">{{ submission.grade }}</div>
+                                {% endif %}
+                            </a>
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="100%">No students or assignments found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

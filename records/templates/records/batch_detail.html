@@ -1,0 +1,78 @@
+{% extends 'records/base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ batch.name }}</li>
+            </ol>
+        </nav>
+        <div class="d-flex justify-content-between align-items-center">
+            <h1 class="page-header">{{ batch.name }}</h1>
+            <div>
+                <a href="{% url 'assignment_tracker' batch.id %}" class="btn btn-primary">Assignment Tracker</a>
+            </div>
+        </div>
+        <p class="text-muted">{{ batch.start_date }} to {{ batch.end_date }}</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-5 mb-4">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Students</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for student in batch.students.all %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <a href="{% url 'student_report' student.id %}" class="text-decoration-none text-dark fw-bold">
+                            {{ student.name }}
+                        </a>
+                        <br>
+                        <small class="text-muted">{{ student.email }}</small>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="list-group-item">No students enrolled.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7 mb-4">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Lecture History</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Topic</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for lecture in batch.lectures.all %}
+                        <tr>
+                            <td>{{ lecture.date }}</td>
+                            <td>{{ lecture.topic }}</td>
+                            <td>{{ lecture.duration }}m</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-3">No lectures recorded yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
